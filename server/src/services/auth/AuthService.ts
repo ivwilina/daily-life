@@ -7,24 +7,10 @@ import bcrypt from "bcrypt";
 
 export default class AuthService implements AuthServiceRepo {
     private users: User[] = [];
-    private sessionStore = SessionStore;
+    private sessionStore = new SessionStore();
 
     constructor() {
-        this.initializeDefaultUser();
-    }
-
-    private initializeDefaultUser(): void {
-        const defaultUser: User = {
-            id: "1",
-            name: "Default User",
-            username: "admin",
-            password: "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj6ukx.LFvG6",
-            saltRounds: 12,
-            recoveryPin: "1234",
-            createdAt: new Date(),
-            updatedAt: new Date()
-        };
-        this.users.push(defaultUser);
+        // Users array starts empty - users must register first
     }
 
     async login(username: string, password: string): Promise<{ user: User; token: string } | null> {

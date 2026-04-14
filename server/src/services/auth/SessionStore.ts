@@ -8,15 +8,15 @@ interface SessionData {
 
 export default class SessionStore {
     private sessions: Map<string, SessionData> = new Map();
-    private readonly SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+    private readonly SESSION_DURATION = 72 * 60 * 60 * 1000; // 24 hours
 
-    generateSessionToken(): string {
+    public generateSessionToken(): string {
         return  Math.random().toString(36).substring(2, 15) +
                 Math.random().toString(36).substring(2, 15) +
                 Date.now().toString(36);
     }
 
-    createSession(user: User): string {
+    public createSession(user: User): string {
         const token = this.generateSessionToken();
         const now = new Date();
         const expiresAt = new Date(now.getTime() + this.SESSION_DURATION);
@@ -30,7 +30,7 @@ export default class SessionStore {
         return token;
     }
 
-    getSession(token: string): SessionData | null {
+    public getSession(token: string): SessionData | null {
         const session = this.sessions.get(token);
 
         if (!session) {
@@ -45,11 +45,11 @@ export default class SessionStore {
         return session;
     }
 
-    removeSession(token: string): boolean {
+    public removeSession(token: string): boolean {
         return this.sessions.delete(token);
     }
 
-    cleanupExpiredSessions(): void {
+    public cleanupExpiredSessions(): void {
         const now = new Date();
         for (const [token, session] of this.sessions.entries()) {
             if (now > session.expiresAt) {
@@ -58,7 +58,7 @@ export default class SessionStore {
         }
     }
 
-    extendSession(token: string): boolean {
+    public extendSession(token: string): boolean {
         const session = this.sessions.get(token);
         if (!session) {
             return false;
