@@ -1,8 +1,12 @@
 type Food = {
     id          : string;
+    spaceId     : string;
     createdBy   : string;
     name        : string;
+    description?: string;
+    image?      : string;
     recipe      : FoodIngredient[];
+    category    : FoodCategory;
     isComplete  : boolean;
     date        : Date;
     createdAt  ?: Date;
@@ -15,9 +19,17 @@ type FoodIngredient = {
     name        : string;
     unit        : FoodUnit;
     quantity    : number;
-    date        : Date;
-    createdAt  ?: Date;
-    updatedAt  ?: Date;
+    notes?      : string;
+}
+
+enum FoodCategory {
+    BREAKFAST   = "Bữa sáng",
+    LUNCH       = "Bữa trưa",
+    DINNER      = "Bữa tối",
+    SNACK       = "Bữa phụ",
+    DESSERT     = "Tráng miệng",
+    DRINK       = "Đồ uống",
+    OTHER       = "Khác"
 }
 
 enum FoodUnit {
@@ -33,6 +45,7 @@ enum FoodUnit {
 
 export type {
     Food,
-    FoodIngredient,
-    FoodUnit
+    FoodIngredient
 };
+
+export { FoodCategory, FoodUnit };

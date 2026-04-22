@@ -1,11 +1,15 @@
-type Exercise = {
+export type Exercise = {
     id          : string;
+    spaceId     : string;
     createdBy   : string;
+    assignedTo  : string[];
     name        : string;
     instruction : string;
+    image?      : string;
     time        : number;
     numberOfSets: number;
     timePerSet  : number;
+    difficulty  : ExerciseDifficulty;
     isComplete  : boolean;
     date        : Date;
     bodyPart    : BodyPart;
@@ -13,7 +17,14 @@ type Exercise = {
     updatedAt  ?: Date;
 }
 
-enum BodyPart {
+export enum ExerciseDifficulty {
+    BEGINNER   = "Người mới bắt đầu",
+    INTERMEDIATE = "Trung bình",
+    ADVANCED   = "Nâng cao",
+    EXPERT     = "Chuyên nghiệp"
+}
+
+export enum BodyPart {
     CHEST     = "Ngực",
     BACK      = "Lưng",
     SHOULDERS = "Vai",
@@ -25,8 +36,3 @@ enum BodyPart {
     CHIN      = "Cằm",
     FULL_BODY = "Toàn thân"
 }
-
-export type {
-    Exercise,
-    BodyPart
-};
