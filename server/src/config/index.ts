@@ -1,11 +1,11 @@
-import { storageConfigs } from "./storageConfigs";
 import { httpConfigs } from "./httpConfigs";
+import { authConfig } from "./authConfig";
 
 /* -------------------------------------------------------------------------- */
 
 const config = {
-    storage: storageConfigs,
-    http   : httpConfigs,
+    http: httpConfigs,
+    auth: authConfig,
 }
 
 export { config };
