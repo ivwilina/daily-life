@@ -1,3 +1,3 @@
 export interface IdGeneratorInterface {
-    generateId(dataType: string): string;
+	generateId(dataType: string): string;
 }
